@@ -112,14 +112,15 @@ If you were to test this function, what areas or scenarios would you focus on, a
 
 ## 1) Code Review Findings
 ### Critical bugs
-- 
-
-### Edge cases & risks
 - Logic Error (Denominator): It uses len(values) as the divisor but skips None in the sum. The average will be incorrectly low if any None values exist.
 - Crash on Non-Numeric Strings: float(v) will raise a ValueError if a string like "N/A" is passed, despite the AI claiming it "safely handles mixed types."
 
-### Code quality / design issues
+### Edge cases & risks
 - Empty list/Only None values: Leads to ZeroDivisionError.
+
+### Code quality / design issues
+- Lack of Input Validation: The function assumes values is an iterable. If None or an integer is passed as the values argument, the function will crash immediately on the len() or for loop.
+- 
 
 ## 2) Proposed Fixes / Improvements
 ### Summary of changes
